@@ -15,10 +15,11 @@ GEORESOLVE_REMOTE_DIR="${GEORESOLVE_REMOTE_DIR:-/srv/georesolve/app}"
 GEOCOMPARE_SERVICE="${GEOCOMPARE_SERVICE:-geocompare.service}"
 GEORESOLVE_SERVICE="${GEORESOLVE_SERVICE:-georesolve.service}"
 
-LOCAL_GEOCOMPARE_REPO="${LOCAL_GEOCOMPARE_REPO:-/path/to/geocompare}"
-LOCAL_GEOCOMPARE_SQLITE_PATH="${LOCAL_GEOCOMPARE_SQLITE_PATH:-/path/to/geocompare/bin/default.sqlite}"
+LOCAL_GEOCOMPARE_REPO="${LOCAL_GEOCOMPARE_REPO:-$ROOT_DIR/../geocompare}"
+LOCAL_GEOCOMPARE_SQLITE_PATH="${LOCAL_GEOCOMPARE_SQLITE_PATH:-$LOCAL_GEOCOMPARE_REPO/bin/default.sqlite}"
 REMOTE_GEOCOMPARE_SQLITE_PATH="${REMOTE_GEOCOMPARE_SQLITE_PATH:-/srv/geocompare/data/default.sqlite}"
 REMOTE_SQLITE_TMP_PATH="${REMOTE_SQLITE_TMP_PATH:-/tmp/default.sqlite}"
+PUBLIC_BASE_URL="${PUBLIC_BASE_URL:-}"
 
 RUN_WEB=1
 RUN_GEOCOMPARE=1
@@ -47,8 +48,14 @@ Environment overrides:
   GEOCOMPARE_SERVICE, GEORESOLVE_SERVICE
   LOCAL_GEOCOMPARE_REPO, LOCAL_GEOCOMPARE_SQLITE_PATH
   REMOTE_GEOCOMPARE_SQLITE_PATH, REMOTE_SQLITE_TMP_PATH
+  PUBLIC_BASE_URL
 EOF
 }
+
+if [[ -z "$REMOTE_HOST" || -z "$REMOTE_USER" ]]; then
+  echo "Set REMOTE_HOST and REMOTE_USER before running deploy-stack.sh." >&2
+  exit 1
+fi
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -147,7 +154,9 @@ fi
 
 echo
 echo "Done."
-echo "Suggested checks:"
-echo "  https://example.yourdomain.com/"
-echo "  https://example.yourdomain.com/api/health"
-echo "  https://example.yourdomain.com/georesolve-api/health"
+if [[ -n "$PUBLIC_BASE_URL" ]]; then
+  echo "Suggested checks:"
+  echo "  ${PUBLIC_BASE_URL}/"
+  echo "  ${PUBLIC_BASE_URL}/api/health"
+  echo "  ${PUBLIC_BASE_URL}/georesolve-api/health"
+fi

@@ -10,6 +10,13 @@ From [/path/to/geocompare-web](/path/to/geocompare-web):
 npm run deploy:droplet
 ```
 
+Required environment:
+
+```bash
+export REMOTE_HOST=your.server.ip.or.hostname
+export REMOTE_USER=your-ssh-user
+```
+
 ## Full stack code deploy
 
 From [/path/to/geocompare-web](/path/to/geocompare-web):
@@ -44,7 +51,7 @@ npm run deploy:stack -- --georesolve-only
 
 ## Rebuild GeoCompare SQLite locally
 
-From [/path/to/geocompare](/path/to/geocompare):
+From your `geocompare` checkout:
 
 ```bash
 source .venv/bin/activate
