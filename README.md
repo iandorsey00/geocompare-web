@@ -1,5 +1,7 @@
 # GeoCompare Web
 
+> **Superseded:** GeoCompare Web has been consolidated into the [GeoCompare / GeoExplore repository](https://github.com/iandorsey00/geocompare/tree/master/web). New development takes place there. This repository is retained for historical reference.
+
 Web frontend for exploring GeoCompare and GeoResolve.
 
 ![GeoCompare profile for Los Angeles, California, with a city boundary map](docs/portfolio/screenshots/01-profile-overview.png)
