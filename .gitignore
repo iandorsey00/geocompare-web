@@ -3,3 +3,8 @@ dist
 .DS_Store
 .env.local
 *.tsbuildinfo
+
+# Keep deployment-specific configuration private.
+.env
+.env.*
+!.env.example
